@@ -1,8 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Core.CardCore;
-using Core.CardCore.View;
 using MoreMountains.Tools;
 using UnityEngine;
 
@@ -24,24 +22,9 @@ namespace View
             MMEventManager.TriggerEvent(e);
         }
     }
-    
-    public struct AddCardContainerEvent
+
+    public class BattlePanel : MonoBehaviour, MMEventListener<PlayerHealthEvent>
     {
-        public List<CardContainer> cardContainer;
-        
-        static AddCardContainerEvent e;
-
-        public static void Trigger(List<CardContainer> cardContainer)
-        {
-            e.cardContainer = cardContainer;
-            MMEventManager.TriggerEvent(e);
-        }
-    }
-
-
-    public class BattlePanel : MonoBehaviour, MMEventListener<PlayerHealthEvent>, MMEventListener<AddCardContainerEvent>
-    {
-        [SerializeField] private CardPanelView cardPanelView;
         [SerializeField] private MMProgressBar healthBar;
 
         private float healthPoint;
@@ -50,7 +33,6 @@ namespace View
         public void Awake()
         {
             this.MMEventStartListening<PlayerHealthEvent>();
-            this.MMEventStartListening<AddCardContainerEvent>();
         }
 
         public void OnMMEvent(PlayerHealthEvent e)
@@ -66,14 +48,6 @@ namespace View
 
             healthPoint = e.health;
             healthPercent = e.healthPercent;
-        }
-
-        public void OnMMEvent(AddCardContainerEvent e)
-        {
-            foreach (var cardContainer in e.cardContainer)
-            {
-                cardPanelView.AddCardContainer(cardContainer);
-            }
         }
     }
 }

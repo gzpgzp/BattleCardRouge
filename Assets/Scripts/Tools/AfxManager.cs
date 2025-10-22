@@ -8,16 +8,16 @@ namespace Tools
         private const string Explosion = "Prefabs/Skills/Explosion";
         private const string GetItemAfx = "Prefabs/PickUpItem/BalloonPopExplosion";
 
-        private const string BloodExplosion = "Prefabs/Entity/BloodExplosion2D";
-        
         private const string Missile = "Prefabs/Skills/Skill_1_Missile";
         
+        private const string BloodExplosion = "Prefabs/Afx/BloodExplosion2D";
+
         public void Init()
         {
             GameObjectPool.Instance.Load(Explosion,"Explosion");
             GameObjectPool.Instance.Load(Missile,"Missile");
             GameObjectPool.Instance.Load(GetItemAfx,"GetItemAfx");
-            GameObjectPool.Instance.Load(BloodExplosion, AfxName.BloodExplosion);
+            GameObjectPool.Instance.Load(BloodExplosion, "BloodExplosion");
         }
 
         public GameObject GetAfx(string prefabName)

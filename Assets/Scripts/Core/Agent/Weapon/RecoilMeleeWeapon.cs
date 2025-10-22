@@ -15,10 +15,8 @@ namespace Core.Agent.Weapon
         [Tooltip("melee weapon character recoil")]
         public Vector2 recoilDirection;
 
-        public override void WeaponHit()
-        {
-            base.WeaponHit();
-            
-        }
+        public WeaponFx weapon;
+        
+        
     }
 }

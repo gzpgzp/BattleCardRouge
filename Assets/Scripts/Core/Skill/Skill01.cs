@@ -1,4 +1,5 @@
 using Core.Agent;
+using Core.Agent.Ability;
 using Core.Skill.SkillNode;
 using DG.Tweening;
 using ResourceManger;
@@ -23,7 +24,7 @@ namespace Core.Skill
         {
         }
 
-        public override void OnTrigger()
+        public override void Trigger()
         {
             var missile = AfxManager.Instance.GetAfx("Missile");
             var startPos = owner.transform.position;
@@ -41,10 +42,10 @@ namespace Core.Skill
 
         private void OnMissileCollision(Transform missile, Collider2D other)
         {
-            BaseCharacter character = null;
+            CharacterSkillContentAbility character = null;
             if (other != null)
             {
-                character = other.GetComponent<BaseCharacter>();
+                character = other.GetComponent<CharacterSkillContentAbility>();
             }
 
             if (other == null || (other.gameObject.CompareTag(GameObjectTag.CollisionableTag) &&

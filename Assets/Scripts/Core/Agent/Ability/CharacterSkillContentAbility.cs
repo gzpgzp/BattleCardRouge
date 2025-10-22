@@ -1,50 +1,47 @@
 using System.Collections.Generic;
-using Core.CardCore;
 using Core.Skill;
 using MoreMountains.CorgiEngine;
 using UnityEngine;
 
 namespace Core.Agent.Ability
 {
-    public class SkillContentContext
-    {
-        public List<CardTriggerType> CardTriggers;
-    }
-
     public class CharacterSkillContentAbility : CharacterAbility
     {
-        private CardsPanel cardsPanel;
-        private CharacterController characterController;
+        [SerializeField] private List<int> skillIds = new List<int>();
+
+        private List<SkillBase> skills = new List<SkillBase>();
+
+        public CharacterController characterController { private set; get; }
 
         protected override void Initialization()
         {
             base.Initialization();
             characterController = GetComponent<CharacterController>();
+
+            InitSkill();
         }
 
-        public void InitBattleCharacter(SkillContentContext skillContentContext)
+        public Camp MyCamp => characterController.MyCamp;
+        public Camp EnemyCamp => characterController.EnemyCamp;
+        public Camp FriendCamp => characterController.FriendCamp;
+
+        private void InitSkill()
         {
-            var triggerTypes = skillContentContext.CardTriggers;
-            
-            var cardContainers = new List<CardContainer>();
-            foreach (var triggerType in triggerTypes)
+            foreach (var id in skillIds)
             {
-                var cardContainer = new CardContainer();
-                cardContainer.Init(triggerType,this);
-                cardContainers.Add(cardContainer);
+                var skill = SkillManager.Instance.GetSkill(id);
+                skill.SetOwner(this);
+                skills.Add(skill);
             }
-            cardsPanel = new CardsPanel();
-            cardsPanel.InitCardContainers(cardContainers);
         }
 
-        public void OnGetCard(CardBase card)
+        private void UpdateSkill()
         {
-            cardsPanel.GetCard(card);
         }
 
-        public Camp GetCamp()
+        public void UseSkill()
         {
-            return characterController.GetCamp();
+            skills.ForEach(skill => { skill.Trigger(); });
         }
     }
 }

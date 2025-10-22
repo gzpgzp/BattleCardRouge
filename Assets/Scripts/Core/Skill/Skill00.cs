@@ -22,7 +22,7 @@ namespace Core.Skill
         {
         }
 
-        public override void OnTrigger()
+        public override void Trigger()
         {
             var obj = GameObjectPool.Instance.CreateGameObject("boxColliderObj");
             var box = obj.GetComponent<BoxCollider2D>();
@@ -39,7 +39,7 @@ namespace Core.Skill
 
         private void AttackJudge()
         {
-            var characters = SkillManager.Instance.GetCharacterInBoxRange(attackTr.position, boxSize, Camp.Enemy);
+            var characters = SkillManager.Instance.GetCharacterInBoxRange(attackTr.position, boxSize, owner.EnemyCamp);
             
         }
     }

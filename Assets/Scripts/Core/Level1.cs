@@ -1,10 +1,5 @@
-using System;
-using System.Collections.Generic;
-using Core.CardCore;
 using Core.Agent;
 using Core.Agent.Ability;
-using Core.Item;
-using Core.Skill;
 using ResourceManger;
 using Tools;
 using UnityEngine;
@@ -17,7 +12,7 @@ namespace Core
         public void Start()
         {
             Init();
-            CreatePlayer(1);
+            CreatePlayer(0);
             CreateCards(new Vector2(2, 1));
             CreateCards(new Vector2(3, 1));
         }
@@ -29,9 +24,7 @@ namespace Core
 
         public void CreateCards(Vector2 pos)
         {
-            var card = GameObjectPool.Instance.CreateGameObject("PickUpCard").GetComponent<PickableCard>();
-            card.transform.position = pos;
-            card.Init(CardFactory.Instance.CreateCard(1));
+            
         }
 
         private GameObject CreateCharacter(int characterId)
@@ -52,13 +45,6 @@ namespace Core
             });
             
             var skillContent = character.GetOrAddComponent<CharacterSkillContentAbility>();
-            skillContent.InitBattleCharacter(new SkillContentContext()
-            {
-                CardTriggers = new List<CardTriggerType>()
-                    { CardTriggerType.Attack, CardTriggerType.Jump, CardTriggerType.Hurt, CardTriggerType.Kill }
-            });
-            
-            
         }
 
         private void CreateEnemy(int enemyId)

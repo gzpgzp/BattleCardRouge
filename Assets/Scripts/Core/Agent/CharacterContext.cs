@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Core.CardCore;
-using Core.Skill;
 
 namespace Core.Agent
 {
@@ -19,11 +17,5 @@ namespace Core.Agent
         public float attackForce { get; set; }
         public int health { get; set; }
         public Camp camp { get; set; }
-    }
-
-    [Serializable]
-    public class PlayerCharacterContext
-    {
-        public List<CardTriggerType> cardTriggerTypes { get; set; }
     }
 }

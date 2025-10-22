@@ -10,12 +10,7 @@ namespace Tools
     {
         public const string CollisionableTag = "Collisionable"; 
     }
-
-    public class AfxName
-    {
-        public const string BloodExplosion = "BloodExplosion";
-    }
-
+    
     public class CharacterPath
     {
         public const string PrefabPrePath = "Prefabs/Entity/";

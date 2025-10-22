@@ -12,10 +12,11 @@ namespace Core.Skill
         public void SetOwner(CharacterSkillContentAbility owner)
         {
             this.owner = owner;
+            OnEquip();
         }
 
         public abstract void OnEquip();
         public abstract void OnUnEquip();
-        public abstract void OnTrigger();
+        public abstract void Trigger();
     }
 }

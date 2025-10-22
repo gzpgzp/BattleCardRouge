@@ -19,8 +19,18 @@ namespace Tools
             SpawningPool.AddPrefab(name, obj);
         }
 
+        public void Load(GameObject obj, string name)
+        {
+            SpawningPool.AddPrefab(name, obj);
+        }
+
         public GameObject CreateGameObject(string objectName)
         {
+            if (!SpawningPool.ContainsPrefab(objectName))
+            {
+                return null;
+            }
+            
             return SpawningPool.CreateFromCache(objectName);
         }
 
